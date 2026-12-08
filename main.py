@@ -64,7 +64,7 @@ def main():
                     rows = benchmark(SIZES)
                     print("n | best_trade (ms) | getsizeof list giá (byte)")
                     for r in rows:
-                        print(f"{rows[0]} | {rows[1]:.2f} | {rows[2]}")
+                        print(f"{r[0]} | {r[1]:.2f} | {r[2]}")
                     # pass 
                 case 5:
                     print("Lưu ý: số liệu chỉ để học, không phải khuyến nghị đầu tư. Tạm biệt!")

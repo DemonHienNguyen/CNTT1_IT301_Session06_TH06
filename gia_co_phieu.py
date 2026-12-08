@@ -83,4 +83,3 @@ def benchmark(sizes, number=5):
         type_of = sys.getsizeof(prices)
         rows.append((n, ((second_trade * 1000) / number), type_of))
     return rows
-print(benchmark((50000, 100000, 200000)))
