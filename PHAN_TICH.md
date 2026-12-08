@@ -54,8 +54,12 @@ Chạy tay trên 10 phiên mẫu:
 
 Phiên bản Python, máy đo: 3.12, với window 11
 
-| n       | best_trade (ms)     | getsizeof (byte) |
-| ------- | ------------------- | ---------------- |
-| 50.000  | 5.003100004978478   | 444376           |
-| 100.000 | 10.494879999896511  | 800984           |
-| 200.000 | 20.340900000883266  | 1624056          |
+| n       | best_trade (ms)    | getsizeof (byte) |
+| ------- | ------------------ | ---------------- |
+| 50.000  | 5.003100004978478  | 444376           |
+| 100.000 | 10.494879999896511 | 800984           |
+| 200.000 | 20.340900000883266 | 1624056          |
+
+Trên Python 3.12, khi `n` tăng gấp đôi, thời gian chạy tăng khoảng 2 lần (5,00 -> 10,49 ->  20,34 ms), phù hợp với độ phức tạp O(n). `getsizeof` tăng khoảng 1,8–2 lần (444.376  ->  800.984 -> 1.624.056 byte).
+
+`sys.getsizeof(prices)` chỉ tính list và vùng chứa các tham chiếu đến phần tử, không tính bộ nhớ của các số nguyên mà list trỏ tới.
